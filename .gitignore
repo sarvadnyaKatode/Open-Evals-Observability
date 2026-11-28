@@ -1,0 +1,29 @@
+# Clean-room reference repositories (strictly local & read-only)
+refs/
+
+# Dependencies & package managers
+node_modules/
+.pnpm-store/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Build outputs & caches
+.next/
+out/
+dist/
+build/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local runtime & docker volumes
+docker-data/
+*.log
+.DS_Store

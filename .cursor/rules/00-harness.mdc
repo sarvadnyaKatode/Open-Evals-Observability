@@ -1,0 +1,15 @@
+---
+description: Canonical multi-agent harness rules for REA OEA
+globs:
+alwaysApply: true
+---
+
+# Cursor Harness Shim
+
+Before planning or editing any file in this repository, read and follow:
+1. `AGENTS.md` (canonical rules, stack, clean-room boundary, and verification gates)
+2. `docs/STATUS.md` (current phase and module progress)
+3. `docs/HANDOFF.md` (latest handoff notes from the previous agent)
+4. `docs/REA_OEA_BLUEPRINT.md` (architectural source of truth, once Phase 1 is complete)
+
+Always update `docs/STATUS.md` and append a structured entry to `docs/HANDOFF.md` before ending a session.
