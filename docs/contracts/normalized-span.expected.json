@@ -1,0 +1,130 @@
+{
+  "project_id": "proj_seed_default",
+  "pricing_assumptions_usd_per_token": {
+    "gpt-4o-mini": {
+      "input_cost_per_token": 0.00000015,
+      "output_cost_per_token": 0.0000006
+    }
+  },
+  "trace": {
+    "project_id": "proj_seed_default",
+    "id": "4bf92f3577b34da6a3ce929d0e0e4736",
+    "timestamp": "2024-11-28T16:40:00.000Z",
+    "end_time": "2024-11-28T16:40:01.850Z",
+    "latency_ms": 1850,
+    "name": "support_agent.run",
+    "session_id": "sess_20261128_001",
+    "user_id": "usr_42",
+    "environment": "production",
+    "release": "1.4.2",
+    "status": "OK",
+    "status_message": null,
+    "tags": ["billing", "rag"],
+    "metadata": {
+      "service.name": "support-rag-agent"
+    },
+    "input": "{\"query\":\"What is the refund window for annual plans?\"}",
+    "output": "{\"answer\":\"Annual plans are eligible for a full refund within 14 days of purchase.\"}",
+    "total_tokens": 455,
+    "total_cost_usd": "0.000084000000",
+    "is_deleted": 0
+  },
+  "spans": [
+    {
+      "project_id": "proj_seed_default",
+      "id": "00f067aa0ba902b7",
+      "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "parent_span_id": null,
+      "name": "support_agent.run",
+      "span_type": "AGENT",
+      "start_time": "2024-11-28T16:40:00.000Z",
+      "end_time": "2024-11-28T16:40:01.850Z",
+      "latency_ms": 1850,
+      "status": "OK",
+      "status_message": null,
+      "model_name": null,
+      "model_provider": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "total_cost_usd": "0.000000000000",
+      "input": "{\"query\":\"What is the refund window for annual plans?\"}",
+      "output": "{\"answer\":\"Annual plans are eligible for a full refund within 14 days of purchase.\"}"
+    },
+    {
+      "project_id": "proj_seed_default",
+      "id": "11f067aa0ba902b8",
+      "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "parent_span_id": "00f067aa0ba902b7",
+      "name": "vector_store.retrieve",
+      "span_type": "RETRIEVER",
+      "start_time": "2024-11-28T16:40:00.050Z",
+      "end_time": "2024-11-28T16:40:00.270Z",
+      "latency_ms": 220,
+      "status": "OK",
+      "status_message": null,
+      "model_name": null,
+      "model_provider": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "total_cost_usd": "0.000000000000",
+      "input": "refund window annual plans",
+      "output": "[{\"document\":{\"id\":\"doc_refund_policy_v3\",\"score\":0.94,\"content\":\"Annual subscriptions qualify for a 14-day full refund from invoice date.\"}}]"
+    },
+    {
+      "project_id": "proj_seed_default",
+      "id": "22f067aa0ba902b9",
+      "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "parent_span_id": "00f067aa0ba902b7",
+      "name": "billing_api.get_plan_status",
+      "span_type": "TOOL",
+      "start_time": "2024-11-28T16:40:00.280Z",
+      "end_time": "2024-11-28T16:40:00.430Z",
+      "latency_ms": 150,
+      "status": "OK",
+      "status_message": null,
+      "model_name": null,
+      "model_provider": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "total_cost_usd": "0.000000000000",
+      "input": "{\"user_id\":\"usr_42\"}",
+      "output": "{\"plan\":\"annual\",\"days_since_purchase\":6}"
+    },
+    {
+      "project_id": "proj_seed_default",
+      "id": "33f067aa0ba902ba",
+      "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+      "parent_span_id": "00f067aa0ba902b7",
+      "name": "openai.chat.completions",
+      "span_type": "LLM",
+      "start_time": "2024-11-28T16:40:00.450Z",
+      "end_time": "2024-11-28T16:40:01.800Z",
+      "latency_ms": 1350,
+      "status": "OK",
+      "status_message": null,
+      "model_name": "gpt-4o-mini",
+      "model_provider": "openai",
+      "model_parameters": "{\"temperature\":0.2}",
+      "prompt_tokens": 420,
+      "completion_tokens": 35,
+      "total_tokens": 455,
+      "usage_details": {
+        "input": 420,
+        "output": 35,
+        "total": 455
+      },
+      "cost_details": {
+        "input": "0.000063000000",
+        "output": "0.000021000000"
+      },
+      "total_cost_usd": "0.000084000000",
+      "prompt_name": "support-answer-synthesizer",
+      "prompt_version": 3,
+      "input": "[{\"role\":\"system\",\"content\":\"Answer using retrieved policy docs.\"},{\"role\":\"user\",\"content\":\"What is the refund window for annual plans?\"}]",
+      "output": "{\"role\":\"assistant\",\"content\":\"Annual plans are eligible for a full refund within 14 days of purchase.\"}"
+    }
+  ]
+}

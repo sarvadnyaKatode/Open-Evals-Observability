@@ -25,8 +25,9 @@ REA OEA/
 │   │   ├── 05-prompt-playground.md
 │   │   └── 06-frontend-api.md
 │   ├── contracts/                  # [Phase 1] Machine-checkable DDLs & golden fixtures
+│   ├── fixtures/                   # [Phase 1/2] Realistic seed data & eval fixtures (Agent E)
 │   ├── tasks/                      # [Phase 2] Scoped single-session task packets (M0–M6)
-│   └── comms/                      # Two-file parallel agent bus (COMMANDS.md / REPORTS.md)
+│   └── comms/                      # Parallel agent bus (COMMANDS.md, REPORTS.md, REPORTS_C/D/E.md)
 │
 ├── prompts/                        # Saved Phase 1 & Phase 2 prompts
 ├── refs/                           # [Local only, git-ignored] phoenix, langfuse, opik

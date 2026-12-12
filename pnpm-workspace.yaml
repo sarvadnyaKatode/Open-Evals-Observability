@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+  - "!packages/sdk-python"
+
+allowBuilds:
+  esbuild: true
+  msgpackr-extract: true

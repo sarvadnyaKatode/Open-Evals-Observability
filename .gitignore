@@ -27,3 +27,4 @@ coverage/
 docker-data/
 *.log
 .DS_Store
+.rea-oea-data/

@@ -1,0 +1,136 @@
+{
+  "evaluators": [
+    {
+      "project_id": "proj_seed_default",
+      "id": "eval_faithfulness",
+      "name": "Faithfulness",
+      "description": "Judge whether claims in the answer are supported by retrieved context.",
+      "kind": "LLM_JUDGE",
+      "score_name": "faithfulness",
+      "score_data_type": "NUMERIC",
+      "config": {
+        "provider": "openai",
+        "model": "gpt-4o-mini",
+        "rubric": "Given input {{input}}, context {{context}}, and output {{output}}, score factual support from 0 to 1. Penalize unsupported claims. Return JSON with score and rationale.",
+        "output_schema": {
+          "type": "object",
+          "required": [
+            "score",
+            "rationale"
+          ],
+          "properties": {
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "rationale": {
+              "type": "string"
+            }
+          }
+        },
+        "rate_limit_rpm": 30
+      },
+      "is_archived": false,
+      "created_by": null,
+      "created_at": "2026-11-28T16:40:00.000Z",
+      "updated_at": "2026-11-28T16:40:00.000Z"
+    },
+    {
+      "project_id": "proj_seed_default",
+      "id": "eval_json_validity",
+      "name": "JSON Validity",
+      "description": "Parse the model output as JSON and require answer and citation strings.",
+      "kind": "JSON_SCHEMA",
+      "score_name": "json_validity",
+      "score_data_type": "BOOLEAN",
+      "config": {
+        "schema": {
+          "type": "object",
+          "required": [
+            "answer",
+            "citation"
+          ],
+          "properties": {
+            "answer": {
+              "type": "string"
+            },
+            "citation": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "is_archived": false,
+      "created_by": null,
+      "created_at": "2026-11-28T16:40:00.000Z",
+      "updated_at": "2026-11-28T16:40:00.000Z"
+    },
+    {
+      "project_id": "proj_seed_default",
+      "id": "eval_latency_sla",
+      "name": "Latency SLA",
+      "description": "Return a boolean score when trace latency is at most 3000 ms.",
+      "kind": "CODE",
+      "score_name": "latency_sla",
+      "score_data_type": "BOOLEAN",
+      "config": {
+        "language": "javascript",
+        "source": "return { passed: Number(input.latency_ms) <= 3000, score: Number(input.latency_ms) <= 3000 ? 1 : 0 };",
+        "timeout_ms": 5000,
+        "threshold_ms": 3000
+      },
+      "is_archived": false,
+      "created_by": null,
+      "created_at": "2026-11-28T16:40:00.000Z",
+      "updated_at": "2026-11-28T16:40:00.000Z"
+    }
+  ],
+  "eval_rules": [
+    {
+      "project_id": "proj_seed_default",
+      "id": "rule_faithfulness_baseline",
+      "evaluator_id": "eval_faithfulness",
+      "name": "Production faithfulness 5% baseline",
+      "status": "ACTIVE",
+      "target_object": "TRACE",
+      "filter_json": [],
+      "sampling_rate": "0.0500",
+      "delay_ms": 5000,
+      "rate_limit_rpm": 30,
+      "created_at": "2026-11-28T16:40:00.000Z",
+      "updated_at": "2026-11-28T16:40:00.000Z"
+    },
+    {
+      "project_id": "proj_seed_default",
+      "id": "rule_faithfulness_errors",
+      "evaluator_id": "eval_faithfulness",
+      "name": "Production error or negative feedback 100%",
+      "status": "ACTIVE",
+      "target_object": "TRACE",
+      "filter_json": [
+        {
+          "operator": "OR",
+          "conditions": [
+            {
+              "field": "status",
+              "operator": "EQ",
+              "value": "ERROR"
+            },
+            {
+              "field": "feedback",
+              "operator": "EQ",
+              "value": "negative"
+            }
+          ]
+        }
+      ],
+      "sampling_rate": "1.0000",
+      "delay_ms": 5000,
+      "rate_limit_rpm": 30,
+      "created_at": "2026-11-28T16:40:00.000Z",
+      "updated_at": "2026-11-28T16:40:00.000Z"
+    }
+  ]
+}

@@ -29,6 +29,28 @@
 
 ---
 
+## ADR-003: Primary + Secondary BullMQ Queue Isolation for High-Throughput Projects
+- **Date:** 2026-11-28
+- **Status:** Accepted
+- **Context:** Per Agent B's clean-room analysis in `docs/specs/03-async-queue-pipeline.md`, a single noisy/high-volume tenant can starve OTLP ingestion and evaluation workers for all other projects on a shared BullMQ queue.
+- **Decision:**
+  - Add `high_throughput BOOLEAN NOT NULL DEFAULT FALSE` on `projects` in PostgreSQL (`docs/contracts/postgres.sql`).
+  - Route standard projects through primary BullMQ queues (`trace-ingestion`, `eval-execution`) and high-throughput projects through dedicated secondary queues (`trace-ingestion-secondary`, `eval-execution-secondary`) with independent worker concurrency limits.
+- **Consequences:** Prevents noisy-neighbor ingestion lag; `apps/worker` (M2 & M4) must register both primary and secondary queue consumers.
+
+---
+
+## ADR-004: Stale-While-Revalidate + Epoch-Based Redis Cache Invalidation
+- **Date:** 2026-11-29
+- **Status:** Accepted
+- **Context:** Per Agent B's clean-room analysis in `docs/specs/01-telemetry-ingestion.md` and `docs/specs/05-prompt-playground.md`, both model pricing lookups on the OTLP hot path and prompt version fetches from SDKs require sub-millisecond reads without stale-label bugs on updates.
+- **Decision:**
+  - Use a 3-layer cache (L1 in-process LRU -> L2 Redis -> L3 PostgreSQL) with stale-while-revalidate (SWR) background refresh.
+  - Key Redis entries with monotonic epoch counters (`prompt-epoch:{projectId}:{name}`, `model-price-epoch:{projectId}`) so mutations invalidate caches across all worker/web replicas in O(1) without key scans.
+- **Consequences:** Implemented in `packages/shared` (M1) and consumed by `apps/worker` (M2), `apps/web` (M5), and `packages/sdk-*` (M6).
+
+---
+
 <!-- Template for new ADRs:
 ## ADR-XXX: <Short Title>
 - **Date:** YYYY-MM-DD

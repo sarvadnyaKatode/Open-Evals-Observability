@@ -1,0 +1,99 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "support-rag-agent" } },
+          { "key": "deployment.environment", "value": { "stringValue": "production" } },
+          { "key": "service.version", "value": { "stringValue": "1.4.2" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "openinference.instrumentation.rea_oea",
+            "version": "0.1.0"
+          },
+          "spans": [
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "00f067aa0ba902b7",
+              "name": "support_agent.run",
+              "kind": 1,
+              "startTimeUnixNano": "1732812000000000000",
+              "endTimeUnixNano": "1732812001850000000",
+              "status": { "code": 1 },
+              "attributes": [
+                { "key": "openinference.span.kind", "value": { "stringValue": "AGENT" } },
+                { "key": "session.id", "value": { "stringValue": "sess_20261128_001" } },
+                { "key": "user.id", "value": { "stringValue": "usr_42" } },
+                { "key": "input.value", "value": { "stringValue": "{\"query\":\"What is the refund window for annual plans?\"}" } },
+                { "key": "input.mime_type", "value": { "stringValue": "application/json" } },
+                { "key": "output.value", "value": { "stringValue": "{\"answer\":\"Annual plans are eligible for a full refund within 14 days of purchase.\"}" } },
+                { "key": "output.mime_type", "value": { "stringValue": "application/json" } },
+                { "key": "tag.tags", "value": { "arrayValue": { "values": [{ "stringValue": "billing" }, { "stringValue": "rag" }] } } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "11f067aa0ba902b8",
+              "parentSpanId": "00f067aa0ba902b7",
+              "name": "vector_store.retrieve",
+              "kind": 1,
+              "startTimeUnixNano": "1732812000050000000",
+              "endTimeUnixNano": "1732812000270000000",
+              "status": { "code": 1 },
+              "attributes": [
+                { "key": "openinference.span.kind", "value": { "stringValue": "RETRIEVER" } },
+                { "key": "input.value", "value": { "stringValue": "refund window annual plans" } },
+                { "key": "retrieval.documents.0.document.id", "value": { "stringValue": "doc_refund_policy_v3" } },
+                { "key": "retrieval.documents.0.document.score", "value": { "doubleValue": 0.94 } },
+                { "key": "retrieval.documents.0.document.content", "value": { "stringValue": "Annual subscriptions qualify for a 14-day full refund from invoice date." } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "22f067aa0ba902b9",
+              "parentSpanId": "00f067aa0ba902b7",
+              "name": "billing_api.get_plan_status",
+              "kind": 3,
+              "startTimeUnixNano": "1732812000280000000",
+              "endTimeUnixNano": "1732812000430000000",
+              "status": { "code": 1 },
+              "attributes": [
+                { "key": "openinference.span.kind", "value": { "stringValue": "TOOL" } },
+                { "key": "tool.name", "value": { "stringValue": "get_plan_status" } },
+                { "key": "input.value", "value": { "stringValue": "{\"user_id\":\"usr_42\"}" } },
+                { "key": "output.value", "value": { "stringValue": "{\"plan\":\"annual\",\"days_since_purchase\":6}" } }
+              ]
+            },
+            {
+              "traceId": "4bf92f3577b34da6a3ce929d0e0e4736",
+              "spanId": "33f067aa0ba902ba",
+              "parentSpanId": "00f067aa0ba902b7",
+              "name": "openai.chat.completions",
+              "kind": 3,
+              "startTimeUnixNano": "1732812000450000000",
+              "endTimeUnixNano": "1732812001800000000",
+              "status": { "code": 1 },
+              "attributes": [
+                { "key": "openinference.span.kind", "value": { "stringValue": "LLM" } },
+                { "key": "gen_ai.system", "value": { "stringValue": "openai" } },
+                { "key": "gen_ai.request.model", "value": { "stringValue": "gpt-4o-mini" } },
+                { "key": "llm.model_name", "value": { "stringValue": "gpt-4o-mini" } },
+                { "key": "gen_ai.request.temperature", "value": { "doubleValue": 0.2 } },
+                { "key": "gen_ai.usage.input_tokens", "value": { "intValue": "420" } },
+                { "key": "gen_ai.usage.output_tokens", "value": { "intValue": "35" } },
+                { "key": "llm.token_count.total", "value": { "intValue": "455" } },
+                { "key": "rea.prompt.name", "value": { "stringValue": "support-answer-synthesizer" } },
+                { "key": "rea.prompt.version", "value": { "intValue": "3" } },
+                { "key": "input.value", "value": { "stringValue": "[{\"role\":\"system\",\"content\":\"Answer using retrieved policy docs.\"},{\"role\":\"user\",\"content\":\"What is the refund window for annual plans?\"}]" } },
+                { "key": "output.value", "value": { "stringValue": "{\"role\":\"assistant\",\"content\":\"Annual plans are eligible for a full refund within 14 days of purchase.\"}" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

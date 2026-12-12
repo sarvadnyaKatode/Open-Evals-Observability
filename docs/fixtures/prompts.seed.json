@@ -1,0 +1,103 @@
+{
+  "prompts": [
+    {
+      "id": "prompt_support_v1",
+      "project_id": "proj_seed_default",
+      "name": "support-answer-synthesizer",
+      "type": "chat",
+      "tags": [
+        "support",
+        "rag"
+      ],
+      "created_by": null,
+      "created_at": "2026-11-28T16:40:00.000Z",
+      "updated_at": "2026-11-28T16:40:00.000Z",
+      "version": 1,
+      "template": [
+        {
+          "role": "system",
+          "content": "Answer the customer question from the provided policy excerpt. Say when the excerpt is insufficient."
+        },
+        {
+          "role": "user",
+          "content": "Question: {{question}}\nPolicy excerpt: {{context}}"
+        }
+      ],
+      "config": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.2
+      },
+      "labels": [],
+      "commit_message": "Initial grounded support answer"
+    },
+    {
+      "id": "prompt_support_v2",
+      "project_id": "proj_seed_default",
+      "name": "support-answer-synthesizer",
+      "type": "chat",
+      "tags": [
+        "support",
+        "rag"
+      ],
+      "created_by": null,
+      "created_at": "2026-11-28T16:40:00.000Z",
+      "updated_at": "2026-11-28T16:40:00.000Z",
+      "version": 2,
+      "template": [
+        {
+          "role": "system",
+          "content": "You are a support specialist. Use only {{context}}. Cite the policy ID {{policy_id}} and ask for clarification if needed."
+        },
+        {
+          "role": "user",
+          "content": "Customer question: {{question}}"
+        }
+      ],
+      "config": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.1,
+        "max_tokens": 300
+      },
+      "labels": [
+        "staging"
+      ],
+      "commit_message": "Add policy citations and clarification behavior"
+    },
+    {
+      "id": "prompt_support_v3",
+      "project_id": "proj_seed_default",
+      "name": "support-answer-synthesizer",
+      "type": "chat",
+      "tags": [
+        "support",
+        "rag"
+      ],
+      "created_by": null,
+      "created_at": "2026-11-28T16:40:00.000Z",
+      "updated_at": "2026-11-28T16:40:00.000Z",
+      "version": 3,
+      "template": [
+        {
+          "role": "system",
+          "content": "You are a support specialist. Ground the answer in {{context}}, cite {{policy_id}}, and return valid JSON with answer and citation fields."
+        },
+        {
+          "role": "user",
+          "content": "Customer question: {{question}}"
+        }
+      ],
+      "config": {
+        "model": "gpt-4o-mini",
+        "temperature": 0.2,
+        "max_tokens": 300,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "labels": [
+        "production"
+      ],
+      "commit_message": "Structured production response with citations"
+    }
+  ]
+}
